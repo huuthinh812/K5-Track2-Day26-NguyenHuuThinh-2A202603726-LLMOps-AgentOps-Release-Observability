@@ -11,10 +11,10 @@
 
 | Ví dụ | Trace ID | Kết quả quan sát |
 | --- | --- | --- |
-| 1 | `b14181bfad6922bb5aceb047b2d10582` | Agent có hai lần gọi model và tool `say_hello`. [Trace](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/b14181bfad6922bb5aceb047b2d10582) |
-| 2 | `af89e8101e5c9cbb5c830416b2ff9df1` | Tên `hello-agent-request`, tag `google-adk`, `cookbook` và metadata `example=named-trace`. [Trace](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/af89e8101e5c9cbb5c830416b2ff9df1) |
-| 3 | `df012dbf5c2e9323c2245c406226cdea` | Trace `research-pipeline` có generation riêng cho `researcher` và `writer`. `writer` đọc `research_facts` từ session state và tóm tắt nội dung observability do `researcher` trả về. [Trace](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/df012dbf5c2e9323c2245c406226cdea) |
-| 4 | `22f5094493128bd282d32dfe38719af5` | `adk-request` dùng trace ID tạo trước. Score `user-feedback` có giá trị `1`, kiểu `NUMERIC`, comment `The answer was helpful.`. [Trace](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/22f5094493128bd282d32dfe38719af5) |
+| 1 | `b14181bfad6922bb5aceb047b2d10582` | Agent có hai lần gọi model và tool `say_hello`. [Trace](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/b14181bfad6922bb5aceb047b2d10582) · [Ảnh span tool](../../submission/evidence/cp1-trace-example1.png) |
+| 2 | `af89e8101e5c9cbb5c830416b2ff9df1` | Tên `hello-agent-request`, tag `google-adk`, `cookbook` và metadata `example=named-trace`. [Trace](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/af89e8101e5c9cbb5c830416b2ff9df1) · [Ảnh tag và metadata](../../submission/evidence/cp1-trace-named.png) |
+| 3 | `df012dbf5c2e9323c2245c406226cdea` | Trace `research-pipeline` có generation riêng cho `researcher` và `writer`. `writer` đọc `research_facts` từ session state và tóm tắt nội dung observability do `researcher` trả về. [Trace](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/df012dbf5c2e9323c2245c406226cdea) · [Ảnh pipeline](../../submission/evidence/cp1-trace-pipeline.png) |
+| 4 | `22f5094493128bd282d32dfe38719af5` | `adk-request` dùng trace ID tạo trước. Score `user-feedback` có giá trị `1`, kiểu `NUMERIC`, comment `The answer was helpful.`. [Trace](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/22f5094493128bd282d32dfe38719af5) · [Ảnh score](../../submission/evidence/cp1-trace-score.png) |
 
 Ở Example 2, `propagate_attributes` đặt tên, tag và metadata vào OpenTelemetry context hiện tại. `run_async()` chạy trong context đó nên các span của trace `af89e8101e5c9cbb5c830416b2ff9df1` nhận được attributes. `run()` tạo worker thread với context riêng, nên các attributes đặt ở caller có thể mất khi sang thread. [Log chạy CP1](../../submission/evidence/cp1-adk-run.txt) · [Dữ liệu trace và score kiểm chứng qua API](../../submission/evidence/langfuse-trace-evidence.md) · [Tài liệu tích hợp Langfuse](https://langfuse.com/integrations/frameworks/google-adk)
 
@@ -24,12 +24,12 @@ Bundle v1 có digest `sha256:417e8368e80dc27a`. Digest băm bản JSON đã sắ
 
 Baseline v1 đánh giá 20/20 ticket và có `judge_coverage=100%`, JSON hợp lệ `100%`, tool error `0%`, p95 `1.056,1 ms`, chi phí `0,000064 USD/ticket` và score `66,67%`. Accuracy `category` là `95%`, `priority` là `40%` và `escalate` là `65%`. MSSV làm hạt giống chọn bộ ticket cố định. Mock cũng cố định kết quả theo ticket và cấu hình, nên coach có thể chạy lại cùng bundle trên cùng dataset để đối chiếu metric. [Report baseline](../../submission/reports/eval-v1-baseline.json)
 
-`priority` yếu nhất. Hai ticket sau đều thuộc version Langfuse `v1-417e8368`.
+`priority` yếu nhất. Hai ticket sau đều thuộc version Langfuse `v1-417e8368`. [Ảnh lọc theo version v1](../../submission/evidence/cp2-langfuse-filter-v1.png)
 
 | Ticket | Gold | Output v1 | Trace ID |
 | --- | --- | --- | --- |
-| `T021` | `P1` | `P3` | [`a7cf349d426970fbe5fc0d341bd92b06`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/a7cf349d426970fbe5fc0d341bd92b06) |
-| `T022` | `P3` | `P2` | [`1a4d9a7d54ac3759a6aeaa7ef6d1e743`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/1a4d9a7d54ac3759a6aeaa7ef6d1e743) |
+| `T021` | `P1` | `P3` | [`a7cf349d426970fbe5fc0d341bd92b06`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/a7cf349d426970fbe5fc0d341bd92b06) · [Ảnh v1 T021](../../submission/evidence/cp2-v1-t021.png) |
+| `T022` | `P3` | `P2` | [`1a4d9a7d54ac3759a6aeaa7ef6d1e743`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/1a4d9a7d54ac3759a6aeaa7ef6d1e743) · [Ảnh v1 T022](../../submission/evidence/cp2-v1-t022.png) |
 
 ## 4. CP3 — Eval gate
 
@@ -51,7 +51,7 @@ v2 bổ sung ba quy tắc tách mức P1, P2 và P3 để làm rõ ưu tiên cho
 | p95 latency | 1.056,1 ms | 1.100,9 ms |
 | Chi phí mỗi ticket | 0,000064 USD | 0,000081 USD |
 
-Kết quả `priority` tăng 35 điểm phần trăm và score tổng tăng 11,67 điểm phần trăm. p95 tăng `44,8 ms` (`4,24%`, tỉ lệ `1,0424` trong giới hạn `1,30`). Chi phí mỗi ticket tăng `0,000017 USD` (`26,56%`, tỉ lệ `1,2656` trong giới hạn `2,00`). Ticket `T021` được sửa từ `P3` ở v1 thành `P1` ở v2, trùng gold. Đây là trace v2 lúc còn là candidate, version `cand-e0595250`, digest `sha256:e059525098425daa`. [Trace v1](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/a7cf349d426970fbe5fc0d341bd92b06) · [Trace v2 `5023073b0604af0b727a7f06ab3c5cdf`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/5023073b0604af0b727a7f06ab3c5cdf)
+Kết quả `priority` tăng 35 điểm phần trăm và score tổng tăng 11,67 điểm phần trăm. p95 tăng `44,8 ms` (`4,24%`, tỉ lệ `1,0424` trong giới hạn `1,30`). Chi phí mỗi ticket tăng `0,000017 USD` (`26,56%`, tỉ lệ `1,2656` trong giới hạn `2,00`). Ticket `T021` được sửa từ `P3` ở v1 thành `P1` ở v2, trùng gold. Đây là trace v2 lúc còn là candidate, version `cand-e0595250`, digest `sha256:e059525098425daa`. [Ảnh trace v1](../../submission/evidence/cp2-v1-t021.png) · [Ảnh trace v2](../../submission/evidence/cp4-v2-t021.png) · [Trace v2 `5023073b0604af0b727a7f06ab3c5cdf`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/5023073b0604af0b727a7f06ab3c5cdf)
 
 | Release ID | Gate | Action | Production sau release |
 | --- | --- | --- | --- |
@@ -75,10 +75,10 @@ Timeline mô phỏng ngày 12/12/2026 theo giờ Việt Nam (UTC+7). [Audit log 
 
 | Ticket | Biểu hiện | Trace hotfix |
 | --- | --- | --- |
-| `T021` | Gold và v2 là `P1`. Hotfix dự đoán `P3`, nên một ticket hàng hỏng nghiêm trọng bị hạ ưu tiên. | [`5bcbbbad6585daf17e5888a38939c10d`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/5bcbbbad6585daf17e5888a38939c10d) |
-| `T026` | v2 trả JSON hợp lệ với `priority="P2"`. Hotfix thiếu dấu nháy mở của giá trị `priority`, nên parser từ chối output dù `finish_reason=stop`. | [`11e26e826e484a3c094ed58fbc22ab14`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/11e26e826e484a3c094ed58fbc22ab14) |
+| `T021` | Gold và v2 là `P1`. Hotfix dự đoán `P3`, nên một ticket hàng hỏng nghiêm trọng bị hạ ưu tiên. | [`5bcbbbad6585daf17e5888a38939c10d`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/5bcbbbad6585daf17e5888a38939c10d) · [Ảnh trace T021](../../submission/evidence/cp5-trace-hotfix-1.png) |
+| `T026` | v2 trả JSON hợp lệ với `priority="P2"`. Hotfix thiếu dấu nháy mở của giá trị `priority`, nên parser từ chối output dù `finish_reason=stop`. | [`11e26e826e484a3c094ed58fbc22ab14`](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/11e26e826e484a3c094ed58fbc22ab14) · [Ảnh trace T026](../../submission/evidence/cp5-trace-hotfix-2.png) |
 
-**Tác động.** Score giảm 30 điểm phần trăm (`78,33% → 48,33%`), gồm `category` `95% → 60%`, `priority` `75% → 40%` và `escalate` `65% → 45%`. Chỉ `score_drop` trượt, với `0,3000` cao hơn ngưỡng `0,02`. Policy chỉ có ngưỡng tuyệt đối sẽ cho candidate qua vì JSON hợp lệ `95%` đạt sát ngưỡng và tool error `0%` thấp hơn mức tối đa `5%`. Eval trên production sau override cho cùng kết quả, ví dụ trace `b55f443fabb4e7c54f96771c9f48ba1a` của `T021` khi nhãn còn trỏ v3. [Trace production v3](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/b55f443fabb4e7c54f96771c9f48ba1a) · [Report gate](../../submission/reports/rel-a8f8b325eb-gate.json)
+**Tác động.** Score giảm 30 điểm phần trăm (`78,33% → 48,33%`), gồm `category` `95% → 60%`, `priority` `75% → 40%` và `escalate` `65% → 45%`. Chỉ `score_drop` trượt, với `0,3000` cao hơn ngưỡng `0,02`. Policy chỉ có ngưỡng tuyệt đối sẽ cho candidate qua vì JSON hợp lệ `95%` đạt sát ngưỡng và tool error `0%` thấp hơn mức tối đa `5%`. Eval trên production sau override cho cùng kết quả, ví dụ trace `b55f443fabb4e7c54f96771c9f48ba1a` của `T021` khi nhãn còn trỏ v3. [Trace production v3](https://cloud.langfuse.com/project/cmxk8k0xi0andad0j9oxos5co/traces/b55f443fabb4e7c54f96771c9f48ba1a) · [Ảnh trace production v3](../../submission/evidence/cp5-trace-production-v3.png) · [Report gate](../../submission/reports/rel-a8f8b325eb-gate.json)
 
 **Rollback và phòng ngừa.** Lệnh `rollback --to-version 2 --reason "Regression score 30 điểm phần trăm sau hotfix, khôi phục bundle v2" --ticket INC-26001` mất khoảng `3,103 giây` theo đo wall time của CLI. Registry đã có digest v2 nên chỉ cần dời nhãn, ghi audit và đồng bộ nhãn Langfuse. Đề xuất giữ gate so với baseline, yêu cầu người phụ trách incident phê duyệt override với ticket và lý do, rồi theo dõi score/JSON lỗi ngay trong cửa sổ quan sát đã định. Khi rớt ngưỡng thì rollback về version đã xác nhận. [Log rollback](../../submission/evidence/cp5-rollback.txt)
 
