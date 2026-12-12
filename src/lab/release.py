@@ -63,8 +63,47 @@ def decide_and_record(*, release_id: str, gate_result: dict, candidate, baseline
        stage = "production"; override = dict override (nếu có) hoặc None;
        production_version_after = version đang giữ nhãn production SAU khi xử lý xong.
     """
-    # TODO CP4: hoàn thành hàm này.
-    raise NotImplementedError("TODO CP4: decide_and_record")
+    candidate_entry = registry.register(candidate)
+    decision = gate_result["decision"]
+    if override is not None:
+        if override.get("name") not in policy["allowed_overrides"]:
+            raise ValueError("Tên override không được policy cho phép.")
+        for field in ("reason", "ticket"):
+            value = override.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Override cần {field} là chuỗi có nội dung.")
+
+    if decision == "PASS":
+        action = "promoted"
+        registry.set_label(candidate_entry["version"], "production", reason=f"{release_id}: gate PASS")
+    elif decision not in ("FAIL", "INCONCLUSIVE"):
+        raise ValueError(f"Kết quả gate không hợp lệ: {decision}")
+    elif override is not None:
+        action = "override-promoted"
+        reason = f"{release_id}: {override['name']} ({override['ticket']}) — {override['reason']}"
+        registry.set_label(candidate_entry["version"], "production", reason=reason)
+    else:
+        action = "blocked" if decision == "FAIL" else "paused"
+
+    record = {
+        "release_id": release_id,
+        "timestamp": now(),
+        "actor": actor,
+        "stage": "production",
+        "decision": decision,
+        "action": action,
+        "candidate_version": candidate_entry["version"],
+        "candidate_digest": candidate_entry["digest"],
+        "baseline_version": baseline_entry["version"],
+        "baseline_digest": baseline_entry["digest"],
+        "policy_version": policy["policy_version"],
+        "dataset_version": dataset_version,
+        "evidence": evidence,
+        "override": override,
+        "production_version_after": registry.by_label("production")["version"],
+    }
+    append_audit(audit_path, record)
+    return record
 
 
 # ---------------------------------------------------------------------------
