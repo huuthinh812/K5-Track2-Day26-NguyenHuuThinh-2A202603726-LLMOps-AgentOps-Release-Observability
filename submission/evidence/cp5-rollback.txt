@@ -1,0 +1,2 @@
+Đã rollback: production -> v2 (release rel-9d164557ae)
+Elapsed CLI wall time: 3.103 s

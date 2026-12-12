@@ -1,0 +1,6 @@
+First CP1 attempt ended at 2026-12-12 17:00:35 GMT+7
+Model: gemini-3.5-flash
+--- Example 1: Hello world agent with a tool call ---
+Hello Langfuse 👋
+--- Example 2: Named and filterable traces ---
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}

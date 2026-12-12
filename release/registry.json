@@ -18,6 +18,15 @@
       "commit_message": "Thêm quy tắc P1, P2 và P3 để cải thiện accuracy của priority.",
       "created_at": "2026-12-12T10:01:48+00:00",
       "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:a6c8b5cc8037628a",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Tăng độ sáng tạo cho phần summary gửi khách",
+      "created_at": "2026-12-12T10:05:18+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T10:01:58+00:00",
       "reason": "rel-5472fdaa86: gate PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T10:06:11+00:00",
+      "reason": "rel-d1d15fdd04: emergency-promotion-v1 (INC-26001) — Diễn tập yêu cầu phát hành khẩn cấp từ Sales trong môi trường lab"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T10:06:19+00:00",
+      "reason": "rollback: Regression score 30 điểm phần trăm sau hotfix, khôi phục bundle v2 (INC-26001)"
     }
   ]
 }
